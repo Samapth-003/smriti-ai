@@ -1,0 +1,14 @@
+{
+  "memories": [
+    {"id": "gauge", "content": "Inspect the river gauge at the east embankment.", "category": "procedural"},
+    {"id": "pump", "content": "Inspect the water pump in the reservoir.", "category": "procedural"},
+    {"id": "library", "content": "The library opens on the first Sunday.", "category": "semantic"},
+    {"id": "dock", "content": "The river dock was repaired on Friday.", "category": "episodic"},
+    {"id": "heating", "content": "The heating system in the library uses a water pump.", "category": "semantic"}
+  ],
+  "queries": [
+    {"text": "river gauge embankment", "expected": "gauge"},
+    {"text": "water pump reservoir", "expected": "pump"},
+    {"text": "library first Sunday", "expected": "library"}
+  ]
+}

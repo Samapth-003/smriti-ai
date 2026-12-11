@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "SMRITI sample",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "smriti",
+      "args": [
+        "--db",
+        ".data/demo.sqlite3",
+        "--namespace",
+        "demo",
+        "demo"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      },
+      "console": "integratedTerminal"
+    }
+  ]
+}
