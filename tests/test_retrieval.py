@@ -1,5 +1,6 @@
 from pathlib import Path
 import sqlite3
+from contextlib import closing
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -26,12 +27,12 @@ class RetrievalTests(unittest.TestCase):
         self.assertEqual(self.store.search("one", "benchmark", agent="other", method="hybrid"), [])
         self.assertTrue(self.store.delete("one", row.memory_id))
         self.assertEqual(self.store.search("one", "benchmark", method="vector"), [])
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             self.assertEqual(db.execute("SELECT count(*) FROM embeddings WHERE memory_id=?", (row.memory_id,)).fetchone()[0], 0)
 
     def test_migrates_populated_v1_with_embedding_backfill(self):
         row = self.store.create("one", "The managing director took office.")
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             for table in ("embeddings","model_state","claims","audit","annotations"):
                 db.execute(f"DROP TABLE {table}")
             db.execute("PRAGMA user_version=1")

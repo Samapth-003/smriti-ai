@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -9,7 +10,7 @@ class ModelLifecycleTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             path=Path(tmp)/"db"
             original=MemoryStore(path).create("n","Chief executive leads the company.")
-            with sqlite3.connect(path) as db:
+            with closing(sqlite3.connect(path)) as db, db:
                 db.execute("UPDATE embeddings SET vector='{}'")
                 db.execute("UPDATE model_state SET digest='different'")
             s=MemoryStore(path)

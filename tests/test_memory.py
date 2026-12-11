@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from smriti.schema import MIGRATIONS
 import sqlite3
+from contextlib import closing
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -27,7 +28,7 @@ class MemoryStoreTests(unittest.TestCase):
         self.assertEqual(memory.evidence_status, "unverified")
 
     def test_initializes_versioned_schema(self):
-        with sqlite3.connect(self.path) as connection:
+        with closing(sqlite3.connect(self.path)) as connection, connection:
             self.assertEqual(connection.execute("PRAGMA user_version").fetchone()[0], max(MIGRATIONS))
 
     def test_namespace_is_required_across_read_and_write_paths(self):
@@ -85,7 +86,7 @@ class MemoryStoreTests(unittest.TestCase):
         record = self.store.create("alpha", "Delete this.", idempotency_key="delete-demo")
         self.store.update("alpha", record.memory_id, "Updated", expected_version=1)
         self.assertTrue(self.store.delete("alpha", record.memory_id))
-        with sqlite3.connect(self.path) as connection:
+        with closing(sqlite3.connect(self.path)) as connection, connection:
             for table in ("memories", "revisions", "ingestion_keys"):
                 self.assertEqual(connection.execute(f"SELECT count(*) FROM {table}").fetchone()[0], 0)
         self.assertEqual(self.store.search("alpha", "updated"), [])
