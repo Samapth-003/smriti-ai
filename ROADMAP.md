@@ -2,8 +2,8 @@
 
 | Milestone | State | Acceptance |
 |---|---|---|
-| Persistent local memory | Verified on Linux | Records survive restart, scoped CRUD works and a migration creates the database |
-| Semantic and hybrid search | Planned | Benchmark vector, keyword and rank fusion with separate development and evaluation sets |
-| Temporal facts and conflict detection | Planned | Evaluate current and historical answers using explicit validity intervals and retained evidence |
-| Authenticated REST and optional ingestion | Planned | Enforce tenant access, scoped API keys, safe retries and migration procedures |
-| Advanced evaluation and release | Planned | Validate deletion, isolation, retrieval, ranking quality and benchmark performance on larger datasets |
+| CRUD, persistence, migration and deletion | Verified locally | Legacy v1 data opens with rebuilt vectors |
+| Trained vector, hybrid and reranked retrieval | Verified on authored data | Compare five modes and expose query-level misses |
+| Temporal claims and knowledge relationships | Verified on structured facts | Twelve time queries and three conflict positives |
+| Token-scoped API and retry-safe integration | Verified locally | Scope checks and real loopback replay |
+| Broader evaluation and release | Open | Independent corpus, larger load, Windows ARM64 and hosted CI |

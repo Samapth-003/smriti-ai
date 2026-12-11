@@ -41,6 +41,35 @@ MIGRATIONS = {
         "CREATE INDEX ix_memories_namespace ON memories(namespace, agent, category)",
         "CREATE INDEX ix_revisions_fingerprint ON revisions(fingerprint)",
     ),
+    2: (
+        """CREATE TABLE embeddings (
+            memory_id TEXT NOT NULL, version INTEGER NOT NULL, vector TEXT NOT NULL,
+            PRIMARY KEY(memory_id, version),
+            FOREIGN KEY(memory_id, version) REFERENCES revisions(memory_id, version) ON DELETE CASCADE
+        )""",
+    ),
+    3: (
+        """CREATE TABLE claims (
+            memory_id TEXT NOT NULL, version INTEGER NOT NULL,
+            subject TEXT NOT NULL, relation TEXT NOT NULL, value TEXT NOT NULL,
+            valid_from TEXT NOT NULL, valid_until TEXT,
+            PRIMARY KEY(memory_id,version),
+            FOREIGN KEY(memory_id,version) REFERENCES revisions(memory_id,version) ON DELETE CASCADE
+        )""",
+        "CREATE INDEX ix_claims_lookup ON claims(subject,relation,valid_from,valid_until)",
+        """CREATE TABLE audit (id INTEGER PRIMARY KEY, event TEXT NOT NULL,
+            namespace TEXT NOT NULL, record TEXT, at TEXT NOT NULL)""",
+        "CREATE TABLE model_state (id INTEGER PRIMARY KEY, digest TEXT NOT NULL)",
+    ),
+    4: (
+        """CREATE TABLE annotations (
+            memory_id TEXT NOT NULL, version INTEGER NOT NULL,
+            importance REAL NOT NULL CHECK(importance BETWEEN 0 AND 1),
+            evidence_status TEXT NOT NULL CHECK(evidence_status IN ('unverified','reviewed')),
+            PRIMARY KEY(memory_id,version),
+            FOREIGN KEY(memory_id,version) REFERENCES revisions(memory_id,version) ON DELETE CASCADE
+        )""",
+    ),
 }
 
 

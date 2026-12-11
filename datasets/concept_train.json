@@ -1,0 +1,258 @@
+[
+  {
+    "group": "leadership",
+    "text": "The board named a new chief executive officer."
+  },
+  {
+    "group": "leadership",
+    "text": "A successor takes the helm as managing director."
+  },
+  {
+    "group": "leadership",
+    "text": "The CEO appointment changes company leadership."
+  },
+  {
+    "group": "leadership",
+    "text": "The director will lead the business."
+  },
+  {
+    "group": "earnings",
+    "text": "Quarterly profit and revenue increased."
+  },
+  {
+    "group": "earnings",
+    "text": "The earnings report details net income."
+  },
+  {
+    "group": "earnings",
+    "text": "Sales grew and the firm returned to profitability."
+  },
+  {
+    "group": "earnings",
+    "text": "How much money did the company earn?"
+  },
+  {
+    "group": "rates",
+    "text": "The central bank raised the benchmark policy rate."
+  },
+  {
+    "group": "rates",
+    "text": "Borrowing costs climbed after the interest rate decision."
+  },
+  {
+    "group": "rates",
+    "text": "Monetary policy tightened as lenders repriced loans."
+  },
+  {
+    "group": "rates",
+    "text": "Repo rate changes affect credit costs."
+  },
+  {
+    "group": "energy",
+    "text": "Petroleum imports rose after crude oil prices climbed."
+  },
+  {
+    "group": "energy",
+    "text": "Brent barrels and fuel costs were higher."
+  },
+  {
+    "group": "energy",
+    "text": "The refinery bought more imported oil."
+  },
+  {
+    "group": "energy",
+    "text": "Energy markets tracked the crude benchmark."
+  },
+  {
+    "group": "currency",
+    "text": "The rupee depreciated against the dollar."
+  },
+  {
+    "group": "currency",
+    "text": "Foreign exchange markets saw the currency weaken."
+  },
+  {
+    "group": "currency",
+    "text": "USD to INR conversion became more expensive."
+  },
+  {
+    "group": "currency",
+    "text": "The exchange rate moved overnight."
+  },
+  {
+    "group": "payout",
+    "text": "The company declared a cash dividend."
+  },
+  {
+    "group": "payout",
+    "text": "Shareholders will receive a payout per share."
+  },
+  {
+    "group": "payout",
+    "text": "The record date determines eligibility for the distribution."
+  },
+  {
+    "group": "payout",
+    "text": "What cash will investors receive?"
+  },
+  {
+    "group": "rail",
+    "text": "The railway suspended passenger service."
+  },
+  {
+    "group": "rail",
+    "text": "Trains were cancelled after track repairs."
+  },
+  {
+    "group": "rail",
+    "text": "Rail commuters must use another route."
+  },
+  {
+    "group": "rail",
+    "text": "The station published its train timetable."
+  },
+  {
+    "group": "weather",
+    "text": "Heavy rainfall triggered a flood warning."
+  },
+  {
+    "group": "weather",
+    "text": "The storm will bring showers and rising water."
+  },
+  {
+    "group": "weather",
+    "text": "The weather bulletin warns of downpours."
+  },
+  {
+    "group": "weather",
+    "text": "Flooding followed the overnight rain."
+  },
+  {
+    "group": "backup",
+    "text": "Archive the database before changing the schema."
+  },
+  {
+    "group": "backup",
+    "text": "Create a backup copy before migration."
+  },
+  {
+    "group": "backup",
+    "text": "How do I restore saved data?"
+  },
+  {
+    "group": "backup",
+    "text": "The recovery procedure loads a snapshot."
+  },
+  {
+    "group": "identity",
+    "text": "Reset the password for the account."
+  },
+  {
+    "group": "identity",
+    "text": "A forgotten login credential can be recovered."
+  },
+  {
+    "group": "identity",
+    "text": "The sign-in guide explains authentication."
+  },
+  {
+    "group": "identity",
+    "text": "Request a new passphrase to access your profile."
+  },
+  {
+    "group": "power",
+    "text": "Electricity supply stopped during the outage."
+  },
+  {
+    "group": "power",
+    "text": "The grid operator scheduled a power cut."
+  },
+  {
+    "group": "power",
+    "text": "When will electrical service resume?"
+  },
+  {
+    "group": "power",
+    "text": "The blackout affected several substations."
+  },
+  {
+    "group": "travel",
+    "text": "The air carrier changed the flight departure time."
+  },
+  {
+    "group": "travel",
+    "text": "The aircraft leaves the airport later."
+  },
+  {
+    "group": "travel",
+    "text": "The airline timetable lists boarding details."
+  },
+  {
+    "group": "travel",
+    "text": "Air passengers should check the gate."
+  },
+  {
+    "group": "water",
+    "text": "Measure the river level at the gauge."
+  },
+  {
+    "group": "water",
+    "text": "The reservoir depth was recorded at the dam."
+  },
+  {
+    "group": "water",
+    "text": "Hydrology staff monitor stream height."
+  },
+  {
+    "group": "water",
+    "text": "How high is the lake water?"
+  },
+  {
+    "group": "school",
+    "text": "The university published the exam timetable."
+  },
+  {
+    "group": "school",
+    "text": "Students should check the assessment schedule."
+  },
+  {
+    "group": "school",
+    "text": "The college announced examination dates."
+  },
+  {
+    "group": "school",
+    "text": "When is the written test for this course?"
+  },
+  {
+    "group": "health",
+    "text": "The clinic adjusted outpatient appointment hours."
+  },
+  {
+    "group": "health",
+    "text": "The hospital booking desk registered patients."
+  },
+  {
+    "group": "health",
+    "text": "The doctor will see visitors in the morning."
+  },
+  {
+    "group": "health",
+    "text": "The medical centre changed consultation times."
+  },
+  {
+    "group": "shipping",
+    "text": "The cargo vessel is delayed at the port."
+  },
+  {
+    "group": "shipping",
+    "text": "Maritime freight will arrive by sea."
+  },
+  {
+    "group": "shipping",
+    "text": "The ship unloading schedule changed."
+  },
+  {
+    "group": "shipping",
+    "text": "The harbour posted container delivery times."
+  }
+]

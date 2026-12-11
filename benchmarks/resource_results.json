@@ -1,0 +1,20 @@
+[
+  {
+    "records": 100,
+    "db_bytes": 176128,
+    "median_ms": 1.615,
+    "bytes_per_record": 1761.3
+  },
+  {
+    "records": 500,
+    "db_bytes": 479232,
+    "median_ms": 6.753,
+    "bytes_per_record": 958.5
+  },
+  {
+    "records": 1000,
+    "db_bytes": 872448,
+    "median_ms": 13.898,
+    "bytes_per_record": 872.4
+  }
+]

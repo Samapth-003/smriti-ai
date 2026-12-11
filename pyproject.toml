@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "smriti-ai"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local persistent AI memory with SQLite"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -16,3 +16,9 @@ smriti = "smriti.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+smriti = ["models/*.json"]
+
+[project.optional-dependencies]
+api = ["pydantic>=2.7,<3", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "httpx>=0.27,<1"]

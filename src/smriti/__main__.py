@@ -19,7 +19,7 @@ def _parser():
     add = commands.add_parser("add", help="Store a memory")
     add.add_argument("content")
     add.add_argument("--agent", default="local")
-    add.add_argument("--category", choices=CATEGORIES, default="semantic")
+    add.add_argument("--category", choices=(*CATEGORIES,"auto"), default="semantic")
     add.add_argument("--source")
     add.add_argument("--observed-at")
     add.add_argument("--expires-at")
@@ -38,6 +38,8 @@ def _parser():
     listing = commands.add_parser("list", help="List active memories")
     search = commands.add_parser("search", help="Rank active memories by keyword relevance")
     search.add_argument("query")
+    search.add_argument("--method", choices=("keyword","vector","hybrid","rrf","rerank"), default="hybrid")
+    search.add_argument("--agent")
     for command, default in ((listing, 20), (search, 5)):
         command.add_argument("--category", choices=CATEGORIES)
         command.add_argument("--limit", type=int, default=default)
@@ -71,7 +73,7 @@ def _run(store, args):
         case "search":
             return [
                 {"score": score, "memory": asdict(record)}
-                for score, record in store.search(namespace, args.query, category=args.category, limit=args.limit)
+                for score, record in store.search(namespace, args.query, category=args.category, limit=args.limit, method=args.method, agent=args.agent)
             ]
         case "purge":
             return {"purged": store.purge_expired(namespace)}

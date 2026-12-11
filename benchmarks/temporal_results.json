@@ -1,0 +1,9 @@
+{
+  "queries": 12,
+  "correct_value_sets": 12,
+  "accuracy": 1.0,
+  "conflict_tp": 3,
+  "conflict_fp": 0,
+  "conflict_fn": 0,
+  "conflict_f1": 1.0
+}

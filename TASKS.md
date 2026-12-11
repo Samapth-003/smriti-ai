@@ -1,8 +1,7 @@
-# Tasks
+# Engineering backlog
 
-- [x] Implement versioned SQLite schema and memory SDK.
-- [x] Build scoped CRUD, keyword ranking, histories and retention.
-- [x] Test restart persistence, cross-namespace operations, stale writes, deletion and concurrent retries.
-- [x] Run the keyword benchmark on bundled labeled data.
-- [ ] Add a pluggable embedding adapter and held-out retrieval fixtures.
-- [ ] Design validity intervals and evaluation for unresolved contradictions.
+- [x] CRUD, persistence, migration and deletion. Legacy v1 data opens with rebuilt vectors.
+- [x] Trained vector, hybrid and reranked retrieval. Compare five modes and expose query-level misses.
+- [x] Temporal claims and knowledge relationships. Twelve time queries and three conflict positives.
+- [x] Token-scoped API and retry-safe integration. Scope checks and real loopback replay.
+- [ ] Broader evaluation and release. Independent corpus, larger load, Windows ARM64 and hosted CI.

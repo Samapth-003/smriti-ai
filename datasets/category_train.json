@@ -1,0 +1,34 @@
+{
+  "working": [
+    "Temporary scratch note for the current task",
+    "Pending item in this session",
+    "Current task context and temporary draft",
+    "Short term reminder for today",
+    "Keep this intermediate result until the next step",
+    "Temporary buffer for this session"
+  ],
+  "episodic": [
+    "Yesterday we met the engineering team",
+    "At the last meeting we reviewed the incident",
+    "I visited the depot on Monday",
+    "We completed the trial yesterday",
+    "During the earlier session the service stopped",
+    "Last Friday I observed a delay"
+  ],
+  "procedural": [
+    "Procedure for restoring the archive",
+    "First validate the input then save a backup",
+    "Follow these steps to run the test",
+    "How to deploy the application safely",
+    "Instructions for updating the release",
+    "Before rebooting the server take a snapshot"
+  ],
+  "semantic": [
+    "A triangle has three sides",
+    "The official currency is the rupee",
+    "The headquarters is located in Mumbai",
+    "Water freezes at zero degrees",
+    "A database index speeds up searches",
+    "The river flows into the bay"
+  ]
+}

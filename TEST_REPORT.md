@@ -1,13 +1,9 @@
-# Test report
+# Executed verification
 
-| Environment | Command or check | Result |
-|---|---|---|
-| Linux x86_64, Python 3.12.16 | Install wheel via pip, run installed-package unit suite | 13 passed |
-| Linux x86_64, Python 3.13.5 | `python3.13 scripts/check.py` | 13 passed |
-| Linux x86_64, Python 3.12.16 | Installed CLI demo twice using one on-disk database | Same ID, revision and data across the two processes |
-| Linux x86_64, Python 3.12.16 | Labeled keyword retrieval benchmark | Three of three expected memories ranked first |
+CPython 3.12.16 with API dependencies: 26 passed. CPython 3.13.5 with stdlib only: 25 passed, 1 optional API case skipped.
 
-Tests use temporary on-disk SQLite databases. They cover migration, CRUD,
-seed replay, concurrency, expiry, namespace isolation and deletion of
-revisions and ingestion keys. Windows ARM64, Docker, GitHub Actions and
-coverage measurement were outside the tests run here.
+Tests exercise interleaved retries, delete cascades, scope filters, agent-bound HTTP access, migration from v1, model replacement, revision review status, context budgets and historical boundary dates.
+
+Source line execution: 616/671 (91.8%) on CPython 3.12 x86-64 Linux. The included stdlib measurement counts executed bytecode line locations across the unittest runner and non-isolated Python child processes. Isolated workers are included in the denominator. This measure differs from branch coverage.
+
+Base wheels were built from source and exercised from a clean virtual environment. See `benchmarks/` for evaluation outputs. The configured GitHub Actions matrix and Docker image have not been executed here. ARM64 Windows requires native validation.

@@ -11,6 +11,4 @@ from public reports.
 | Direct access to stored data | Store the database under your OS account. New database files on POSIX start with owner-only permissions. On Windows, protect the containing directory with OS access controls. |
 | Indirect prompt injection | Stored text is returned as data. The calling AI application must preserve that trust boundary. |
 
-This version trusts local code to select the correct namespace. It offers no
-remote authentication layer or database encryption. Deletion affects the
-active database; copies, backups and discarded storage are outside the SDK.
+The local SDK trusts callers to select a namespace. The HTTP API binds tokens to a namespace and agent, scopes CRUD and retrieval, and requires a token before serving memory. Revision and retry conflicts are explicit. Source content is stored locally in SQLite under filesystem permissions. No database encryption or public TLS deployment was tested. Configure a TLS reverse proxy and device or volume encryption for a deployed installation. Permanent deletion applies to the active database and its dependent rows, not independent backups. Audit entries retain an opaque record ID without content.

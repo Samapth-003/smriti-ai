@@ -2,6 +2,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
+from smriti.schema import MIGRATIONS
 import sqlite3
 import subprocess
 import sys
@@ -27,7 +28,7 @@ class MemoryStoreTests(unittest.TestCase):
 
     def test_initializes_versioned_schema(self):
         with sqlite3.connect(self.path) as connection:
-            self.assertEqual(connection.execute("PRAGMA user_version").fetchone()[0], 1)
+            self.assertEqual(connection.execute("PRAGMA user_version").fetchone()[0], max(MIGRATIONS))
 
     def test_namespace_is_required_across_read_and_write_paths(self):
         memory = self.store.create("alpha", "River gauge schedule.")

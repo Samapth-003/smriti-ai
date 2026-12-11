@@ -1,12 +1,11 @@
-# Progress
+# Development build 0.2.0
 
-| Area | Verified work | Source |
-|---|---|---|
-| Persistence | Transactional migration, restart-safe SQLite storage and complete CRUD | `src/smriti/schema.py`, `src/smriti/store.py` |
-| Scoped retrieval | Namespace and expiry filtering, categories and lexical cosine scores | `src/smriti/store.py`, `tests/test_memory.py` |
-| History and lifecycle | Revision conflicts, retry keys, cascade deletion and purge | `src/smriti/store.py`, `tests/test_memory.py` |
-| Execution | Installed CLI, two-process persistence and local VS Code setup | `pyproject.toml`, `run.cmd`, `src/smriti/__main__.py` |
+Trained concept embeddings, hybrid retrieval, category classification, validity intervals, conflict-aware facts, graph edges and scoped HTTP API.
 
-Benchmark and environment limitations appear in [BENCHMARKS.md](BENCHMARKS.md)
-and [TEST_REPORT.md](TEST_REPORT.md). The next implementation task is an
-embedding adapter with a held-out retrieval suite.
+Training and inference: `scripts/train.py`, `src/smriti/retrieval.py`, `ingestion.py`, `models/`. Storage: `schema.py`, `store.py`, `claims.py`. Service and CLI: `api.py`, `__main__.py`. Evidence: `datasets/`, `tests/`, `benchmarks/`.
+
+CPython 3.12.16 with API dependencies: 26 passed. CPython 3.13.5 with stdlib only: 25 passed, 1 optional API case skipped.
+
+Tests exercise interleaved retries, delete cascades, scope filters, agent-bound HTTP access, migration from v1, model replacement, revision review status, context budgets and historical boundary dates.
+
+Next action: Independent corpus, larger load, Windows ARM64 and hosted CI. See [benchmarks](BENCHMARKS.md) and [open gates](KNOWN_ISSUES.md).

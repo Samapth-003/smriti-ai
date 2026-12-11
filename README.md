@@ -1,8 +1,15 @@
 # SMRITI AI
 
-SMRITI 0.1.0 gives local AI tools persistent memory through a Python SDK and CLI.
-A SQLite database stores scoped records and revision history. Python 3.12 or
-newer is sufficient. No external database or API key is required.
+SMRITI stores agent memories in SQLite and retrieves them with a locally trained concept model. It preserves dated evidence, labels unresolved contradictions and supports scoped deletion. The base install runs on Python 3.12+.
+
+```powershell
+.\run.cmd --namespace research add "Cedar appointed a new chief executive." --source "Board notice"
+.\run.cmd --namespace research search "Cedar CEO" --method hybrid
+```
+
+The included wheel installs without a compiler, model download, database server or paid API. Installing `.[api]` adds the optional HTTP service.
+
+[Models, dated claims and API](docs/models.md) · [Measured results](BENCHMARKS.md) · [Known issues](KNOWN_ISSUES.md)
 
 ## Run in VS Code
 
@@ -78,3 +85,21 @@ docker run --rm -v smriti-data:/app/.data smriti-ai --db .data/demo.sqlite3 --na
 - Start `--db` and `--namespace` arguments before commands such as `search`.
 - If another process revised a memory, run `get` and retry using its current
   version. Use a local writable directory for the SQLite database.
+
+## Offline wheel install and evaluation
+
+From the extracted project folder in PowerShell:
+
+```powershell
+py -3 -m venv .venv
+$wheel = (Get-ChildItem dist/*.whl).FullName
+.\.venv\Scripts\python.exe -m pip install --no-index $wheel
+.\.venv\Scripts\python.exe scripts/check.py
+.\.venv\Scripts\python.exe benchmarks/model_eval.py
+```
+
+Run `python scripts/train.py` from this project to refit the included parameters. Reinstall the project or use its source tree after retraining. Use `python scripts/line_profile.py` to reproduce the stdlib line-execution measurement. Model tests check deterministic retraining. The automated results are from Linux x86-64. Windows and ARM64 have separate validation gates.
+
+The downloadable source snapshot is a development build based on `Samapth-003/smriti-ai` at `b328b954cac903fc78b83165317af253d9aebfc6`. Changes and remaining release gates are tracked in [PROGRESS.md](PROGRESS.md).
+
+The source ZIP also includes `repository.bundle`, with local commits for this development snapshot. To open that history, use `git clone -b model-development repository.bundle my-checkout`. The prebuilt wheel is in the ZIP under `dist/`.

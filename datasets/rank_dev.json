@@ -1,0 +1,126 @@
+{
+  "documents": [
+    {
+      "id": "dev-01",
+      "content": "Maple appointed a managing director."
+    },
+    {
+      "id": "dev-02",
+      "content": "Westbank changed the repo rate to 4 percent."
+    },
+    {
+      "id": "dev-03",
+      "content": "Harbor Lines will load cargo on Friday."
+    },
+    {
+      "id": "dev-04",
+      "content": "The technical college examination starts in March."
+    },
+    {
+      "id": "dev-05",
+      "content": "Basin A stream height fell below two metres."
+    },
+    {
+      "id": "dev-06",
+      "content": "The health centre has new consultation times."
+    },
+    {
+      "id": "dev-07",
+      "content": "The rupee slipped at the afternoon fixing."
+    },
+    {
+      "id": "dev-08",
+      "content": "Birch Systems approved a dividend of two units."
+    },
+    {
+      "id": "dev-09",
+      "content": "Airbridge gate twelve closes at noon."
+    },
+    {
+      "id": "dev-10",
+      "content": "Importers paid extra for refinery barrels."
+    },
+    {
+      "id": "dev-11",
+      "content": "A power cut affected Willow overnight."
+    },
+    {
+      "id": "dev-12",
+      "content": "Keep a snapshot of the customer database."
+    }
+  ],
+  "queries": [
+    {
+      "text": "Who is leading Maple?",
+      "relevant": [
+        "dev-01"
+      ]
+    },
+    {
+      "text": "Westbank borrowing costs",
+      "relevant": [
+        "dev-02"
+      ]
+    },
+    {
+      "text": "When is freight going by sea?",
+      "relevant": [
+        "dev-03"
+      ]
+    },
+    {
+      "text": "student assessment schedule",
+      "relevant": [
+        "dev-04"
+      ]
+    },
+    {
+      "text": "river gauge measurement",
+      "relevant": [
+        "dev-05"
+      ]
+    },
+    {
+      "text": "clinic visits",
+      "relevant": [
+        "dev-06"
+      ]
+    },
+    {
+      "text": "foreign exchange update",
+      "relevant": [
+        "dev-07"
+      ]
+    },
+    {
+      "text": "shareholder payout",
+      "relevant": [
+        "dev-08"
+      ]
+    },
+    {
+      "text": "flight boarding location",
+      "relevant": [
+        "dev-09"
+      ]
+    },
+    {
+      "text": "crude oil costs",
+      "relevant": [
+        "dev-10"
+      ]
+    },
+    {
+      "text": "Willow electricity outage",
+      "relevant": [
+        "dev-11"
+      ]
+    },
+    {
+      "text": "data recovery procedure",
+      "relevant": [
+        "dev-12"
+      ]
+    }
+  ]
+}

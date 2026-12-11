@@ -1,0 +1,294 @@
+{
+  "documents": [
+    {
+      "id": "test-01",
+      "content": "Cedar Foods selected Mira as its chief executive."
+    },
+    {
+      "id": "test-02",
+      "content": "The September filing records a rise in net income at Kaveri."
+    },
+    {
+      "id": "test-03",
+      "content": "Linden Bank raised its benchmark interest rate on Tuesday."
+    },
+    {
+      "id": "test-04",
+      "content": "Seaborne petroleum deliveries reached the refinery on Monday."
+    },
+    {
+      "id": "test-05",
+      "content": "The currency desk quoted 84 rupees per US dollar."
+    },
+    {
+      "id": "test-06",
+      "content": "Aurora Tech declared a distribution of three rupees per share."
+    },
+    {
+      "id": "test-07",
+      "content": "Passenger trains on the eastern line resume at midday."
+    },
+    {
+      "id": "test-08",
+      "content": "A storm warning predicts heavy showers in the valley."
+    },
+    {
+      "id": "test-09",
+      "content": "The operations handbook requires a database snapshot before migration."
+    },
+    {
+      "id": "test-10",
+      "content": "Use the profile portal to recover a forgotten passphrase."
+    },
+    {
+      "id": "test-11",
+      "content": "The substation blackout affected the north district."
+    },
+    {
+      "id": "test-12",
+      "content": "Airline passengers for the Pune flight must board at gate six."
+    },
+    {
+      "id": "test-13",
+      "content": "The reservoir depth at Blue Lake reached fourteen metres."
+    },
+    {
+      "id": "test-14",
+      "content": "Written examinations for the college start next Wednesday."
+    },
+    {
+      "id": "test-15",
+      "content": "Outpatient consultations at Ash Clinic begin at eight."
+    },
+    {
+      "id": "test-16",
+      "content": "The harbour expects a container vessel on Saturday."
+    },
+    {
+      "id": "test-17",
+      "content": "Cedar Foods issued a revised workplace policy bulletin."
+    },
+    {
+      "id": "test-18",
+      "content": "Aurora Tech will close its customer office on Tuesday."
+    },
+    {
+      "id": "test-19",
+      "content": "Kaveri adopted a new brand logo at the annual meeting."
+    },
+    {
+      "id": "test-20",
+      "content": "Pune bus services now stop at the west entrance."
+    },
+    {
+      "id": "test-21",
+      "content": "The lake trail is closed to visitors for repairs."
+    },
+    {
+      "id": "test-22",
+      "content": "The northern district approved a public art display."
+    },
+    {
+      "id": "test-23",
+      "content": "Linden published its building renovation plans."
+    },
+    {
+      "id": "test-24",
+      "content": "The college basketball team plays on Wednesday."
+    }
+  ],
+  "queries": [
+    {
+      "text": "Who is Cedar Foods' CEO?",
+      "relevant": [
+        "test-01"
+      ]
+    },
+    {
+      "text": "new leadership at Cedar",
+      "relevant": [
+        "test-01"
+      ]
+    },
+    {
+      "text": "Kaveri quarterly earnings",
+      "relevant": [
+        "test-02"
+      ]
+    },
+    {
+      "text": "Kaveri profit performance",
+      "relevant": [
+        "test-02"
+      ]
+    },
+    {
+      "text": "Linden cost of borrowing",
+      "relevant": [
+        "test-03"
+      ]
+    },
+    {
+      "text": "which lending rate did Linden change",
+      "relevant": [
+        "test-03"
+      ]
+    },
+    {
+      "text": "imports of crude oil",
+      "relevant": [
+        "test-04"
+      ]
+    },
+    {
+      "text": "when did fuel barrels reach the refinery",
+      "relevant": [
+        "test-04"
+      ]
+    },
+    {
+      "text": "USD INR conversion",
+      "relevant": [
+        "test-05"
+      ]
+    },
+    {
+      "text": "foreign exchange quotation",
+      "relevant": [
+        "test-05"
+      ]
+    },
+    {
+      "text": "what dividend does Aurora pay",
+      "relevant": [
+        "test-06"
+      ]
+    },
+    {
+      "text": "cash payout to Aurora shareholders",
+      "relevant": [
+        "test-06"
+      ]
+    },
+    {
+      "text": "eastern railway service",
+      "relevant": [
+        "test-07"
+      ]
+    },
+    {
+      "text": "when can commuters use the east rail line",
+      "relevant": [
+        "test-07"
+      ]
+    },
+    {
+      "text": "valley rainfall advisory",
+      "relevant": [
+        "test-08"
+      ]
+    },
+    {
+      "text": "downpour forecast",
+      "relevant": [
+        "test-08"
+      ]
+    },
+    {
+      "text": "backup procedure before schema changes",
+      "relevant": [
+        "test-09"
+      ]
+    },
+    {
+      "text": "saved copy for data recovery",
+      "relevant": [
+        "test-09"
+      ]
+    },
+    {
+      "text": "password reset instructions",
+      "relevant": [
+        "test-10"
+      ]
+    },
+    {
+      "text": "lost login credential",
+      "relevant": [
+        "test-10"
+      ]
+    },
+    {
+      "text": "electricity interruption in the north",
+      "relevant": [
+        "test-11"
+      ]
+    },
+    {
+      "text": "north district power outage",
+      "relevant": [
+        "test-11"
+      ]
+    },
+    {
+      "text": "Pune aircraft departure gate",
+      "relevant": [
+        "test-12"
+      ]
+    },
+    {
+      "text": "Pune airport boarding",
+      "relevant": [
+        "test-12"
+      ]
+    },
+    {
+      "text": "Blue Lake gauge reading",
+      "relevant": [
+        "test-13"
+      ]
+    },
+    {
+      "text": "how high is the water in Blue Lake",
+      "relevant": [
+        "test-13"
+      ]
+    },
+    {
+      "text": "when will student assessments begin",
+      "relevant": [
+        "test-14"
+      ]
+    },
+    {
+      "text": "college exam dates",
+      "relevant": [
+        "test-14"
+      ]
+    },
+    {
+      "text": "medical appointment hours at Ash",
+      "relevant": [
+        "test-15"
+      ]
+    },
+    {
+      "text": "when can patients see the doctor",
+      "relevant": [
+        "test-15"
+      ]
+    },
+    {
+      "text": "when does the cargo ship arrive",
+      "relevant": [
+        "test-16"
+      ]
+    },
+    {
+      "text": "maritime freight arrival",
+      "relevant": [
+        "test-16"
+      ]
+    }
+  ]
+}

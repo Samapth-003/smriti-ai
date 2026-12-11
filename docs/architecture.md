@@ -1,5 +1,7 @@
 # SMRITI design and requirements
 
+This section records the 0.1.0 foundation. The current extensions and v1 REST contracts follow in [models.md](models.md).
+
 The first runnable release stores, retrieves, revises and deletes memory
 through a trusted local process. An on-disk SQLite database keeps its data
 between runs. Namespace constraints are enforced through the SDK.

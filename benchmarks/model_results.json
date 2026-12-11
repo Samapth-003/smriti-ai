@@ -1,0 +1,186 @@
+{
+  "records": 24,
+  "db_bytes": 86016,
+  "results": {
+    "keyword": {
+      "queries": 32,
+      "hits_at_1": 10,
+      "hits_at_5": 22,
+      "recall_at_5": 0.6875,
+      "precision_at_5": 0.1375,
+      "mrr_at_5": 0.4713541666666667,
+      "ndcg_at_5": 0.526233365712245,
+      "median_ms": 0.312,
+      "non_top1": [
+        {
+          "query": "Who is Cedar Foods' CEO?",
+          "rank": 2
+        },
+        {
+          "query": "new leadership at Cedar",
+          "rank": 4
+        },
+        {
+          "query": "Kaveri quarterly earnings",
+          "rank": 2
+        },
+        {
+          "query": "Kaveri profit performance",
+          "rank": 2
+        },
+        {
+          "query": "Linden cost of borrowing",
+          "rank": 2
+        },
+        {
+          "query": "imports of crude oil",
+          "rank": 0
+        },
+        {
+          "query": "USD INR conversion",
+          "rank": 0
+        },
+        {
+          "query": "foreign exchange quotation",
+          "rank": 0
+        },
+        {
+          "query": "what dividend does Aurora pay",
+          "rank": 2
+        },
+        {
+          "query": "cash payout to Aurora shareholders",
+          "rank": 4
+        },
+        {
+          "query": "when can commuters use the east rail line",
+          "rank": 3
+        },
+        {
+          "query": "downpour forecast",
+          "rank": 0
+        },
+        {
+          "query": "saved copy for data recovery",
+          "rank": 0
+        },
+        {
+          "query": "password reset instructions",
+          "rank": 0
+        },
+        {
+          "query": "lost login credential",
+          "rank": 0
+        },
+        {
+          "query": "Pune airport boarding",
+          "rank": 2
+        },
+        {
+          "query": "how high is the water in Blue Lake",
+          "rank": 2
+        },
+        {
+          "query": "when will student assessments begin",
+          "rank": 0
+        },
+        {
+          "query": "college exam dates",
+          "rank": 2
+        },
+        {
+          "query": "when can patients see the doctor",
+          "rank": 0
+        },
+        {
+          "query": "when does the cargo ship arrive",
+          "rank": 4
+        },
+        {
+          "query": "maritime freight arrival",
+          "rank": 0
+        }
+      ]
+    },
+    "vector": {
+      "queries": 32,
+      "hits_at_1": 30,
+      "hits_at_5": 32,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "mrr_at_5": 0.96875,
+      "ndcg_at_5": 0.9769331095982161,
+      "median_ms": 0.583,
+      "non_top1": [
+        {
+          "query": "when will student assessments begin",
+          "rank": 2
+        },
+        {
+          "query": "college exam dates",
+          "rank": 2
+        }
+      ]
+    },
+    "hybrid": {
+      "queries": 32,
+      "hits_at_1": 30,
+      "hits_at_5": 32,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "mrr_at_5": 0.96875,
+      "ndcg_at_5": 0.9769331095982161,
+      "median_ms": 0.571,
+      "non_top1": [
+        {
+          "query": "when will student assessments begin",
+          "rank": 2
+        },
+        {
+          "query": "college exam dates",
+          "rank": 2
+        }
+      ]
+    },
+    "rrf": {
+      "queries": 32,
+      "hits_at_1": 30,
+      "hits_at_5": 32,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "mrr_at_5": 0.9635416666666666,
+      "ndcg_at_5": 0.972841554799108,
+      "median_ms": 0.582,
+      "non_top1": [
+        {
+          "query": "when will student assessments begin",
+          "rank": 3
+        },
+        {
+          "query": "college exam dates",
+          "rank": 2
+        }
+      ]
+    },
+    "rerank": {
+      "queries": 32,
+      "hits_at_1": 30,
+      "hits_at_5": 32,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "mrr_at_5": 0.96875,
+      "ndcg_at_5": 0.9769331095982161,
+      "median_ms": 0.63,
+      "non_top1": [
+        {
+          "query": "when will student assessments begin",
+          "rank": 2
+        },
+        {
+          "query": "college exam dates",
+          "rank": 2
+        }
+      ]
+    }
+  }
+}
