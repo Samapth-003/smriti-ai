@@ -1,4 +1,4 @@
-"""Measure four retrieval modes on unseen records and queries using the real SQLite SDK."""
+"""Measure retrieval modes on unseen records and queries using the real SQLite SDK."""
 import json
 from math import log2
 from pathlib import Path
@@ -12,8 +12,13 @@ from smriti.retrieval import MODES
 DATA = Path(__file__).resolve().parents[1]/"datasets"
 
 
-def run():
-    fixture = json.loads((DATA/"rank_test.json").read_text(encoding="utf-8"))
+def run(split="test"):
+    fixture = json.loads((DATA/f"rank_{split}.json").read_text(encoding="utf-8"))
+    dev = json.loads((DATA/"rank_dev.json").read_text(encoding="utf-8"))
+    training = json.loads((DATA/"concept_train.json").read_text(encoding="utf-8"))
+    prior = {r["text"] for r in training + dev["queries"]} | {r["content"] for r in dev["documents"]}
+    assert prior.isdisjoint(r["text"] for r in fixture["queries"])
+    assert prior.isdisjoint(r["content"] for r in fixture["documents"])
     with TemporaryDirectory() as tmp:
         db = Path(tmp)/"benchmark.db"
         store = MemoryStore(db)
@@ -39,4 +44,7 @@ def run():
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(),indent=2))
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--split", choices=("test", "challenge"), default="test")
+    print(json.dumps(run(parser.parse_args().split), indent=2))

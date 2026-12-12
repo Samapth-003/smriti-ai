@@ -23,6 +23,8 @@ def _parser():
     add.add_argument("--source")
     add.add_argument("--observed-at")
     add.add_argument("--expires-at")
+    add.add_argument("--valid-from", help="Start of a subject :: relation = value claim")
+    add.add_argument("--valid-until", help="Exclusive end of the claim interval")
     add.add_argument("--key", help="Idempotency key for retry-safe creation")
 
     for name in ("get", "history", "delete"):
@@ -36,10 +38,11 @@ def _parser():
     update.add_argument("--observed-at")
 
     listing = commands.add_parser("list", help="List active memories")
-    search = commands.add_parser("search", help="Rank active memories by keyword relevance")
+    search = commands.add_parser("search", help="Rank memories at the requested validity time")
     search.add_argument("query")
     search.add_argument("--method", choices=("keyword","vector","hybrid","rrf","rerank"), default="hybrid")
     search.add_argument("--agent")
+    search.add_argument("--as-of", help="Show claims valid at an ISO 8601 time with offset")
     for command, default in ((listing, 20), (search, 5)):
         command.add_argument("--category", choices=CATEGORIES)
         command.add_argument("--limit", type=int, default=default)
@@ -53,8 +56,8 @@ def _run(store, args):
     namespace = args.namespace
     match args.command:
         case "add":
-            return asdict(store.create(
-                namespace, args.content, agent=args.agent, category=args.category, source=args.source,
+            return asdict(store.ingest(
+                namespace, args.content, valid_from=args.valid_from, valid_until=args.valid_until, agent=args.agent, category=args.category, source=args.source,
                 observed_at=args.observed_at, expires_at=args.expires_at, idempotency_key=args.key,
             ))
         case "get":
@@ -73,7 +76,10 @@ def _run(store, args):
         case "search":
             return [
                 {"score": score, "memory": asdict(record)}
-                for score, record in store.search(namespace, args.query, category=args.category, limit=args.limit, method=args.method, agent=args.agent)
+                for score, record in store.search(
+                    namespace, args.query, category=args.category, limit=args.limit,
+                    method=args.method, agent=args.agent, as_of=args.as_of,
+                )
             ]
         case "purge":
             return {"purged": store.purge_expired(namespace)}

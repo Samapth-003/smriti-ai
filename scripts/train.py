@@ -25,7 +25,7 @@ def train():
     # Inverse group frequency suppresses vocabulary shared by many concepts.
     projection = {term:{k:round(log(1+c)*log((1+len(groups))/(len(topics)+0.5)),8)
                         for k,c in topics.items()} for term,topics in counts.items()}
-    params = {"version":1, "training_sha256":hashlib.sha256(path.read_text(encoding="utf-8").encode("utf-8")).hexdigest(), "projection":projection}
+    params = {"version":2, "training_sha256":hashlib.sha256(path.read_text(encoding="utf-8").encode("utf-8")).hexdigest(), "projection":projection}
     corpus = [(d["id"], normalized(words(d["content"])), embed(d["content"],params)) for d in dev["documents"]]
     cases = []
     for q in dev["queries"]:

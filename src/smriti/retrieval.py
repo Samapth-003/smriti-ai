@@ -8,6 +8,9 @@ from math import sqrt
 import re
 
 STOP = frozenset("a an the this these that on at when why what where who how as do does did must its for and or of be is are was were before after will my our with their which in from more by to has have took new should can per as into much".split())
+# Normalize common long forms and abbreviations consistently at training and query time.
+ALIASES = {"examination": "exam", "automobile": "car", "aeroplane": "airplane",
+           "organisation": "organization", "centre": "center", "kilometre": "kilometer"}
 MODES = ("keyword", "vector", "hybrid", "rrf", "rerank")
 
 
@@ -20,7 +23,7 @@ def words(text):
             word = word[:-3] + "y"
         elif len(word) > 4 and word.endswith("s") and not word.endswith(("ss", "us")):
             word = word[:-1]
-        terms.append(word)
+        terms.append(ALIASES.get(word, word))
     return Counter(terms)
 
 

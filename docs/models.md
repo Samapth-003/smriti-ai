@@ -1,6 +1,6 @@
 # Memory model, validity and service contract
 
-SMRITI supports trusted local SDK use and token-scoped REST access. Schema v4 stores memory identity, versioned evidence, ingestion keys, per-revision sparse embeddings, structured claims, ranking annotations, model digest and content-free audit events. Opening the database runs migrations and any required vector rebuild in one transaction. Deleting a memory cascades to its claims, embeddings, annotations, revisions and retry keys. The audit retains an operation, scope, ID and timestamp. Backups and storage outside the active database have a separate lifecycle.
+SMRITI supports trusted local SDK use and token-scoped REST access. Schema v5 stores memory identity, versioned evidence, ingestion keys, per-revision sparse embeddings, a current-revision feature index, structured claims, ranking annotations, model digest and content-free audit events. Opening the database runs migrations and any required vector rebuild in one transaction. Deleting a memory cascades to its claims, embeddings, annotations, revisions and retry keys. The audit retains an operation, scope, ID and timestamp. Backups and storage outside the active database have a separate lifecycle.
 
 ## Ranking and training
 
@@ -14,7 +14,7 @@ SMRITI supports trusted local SDK use and token-scoped REST access. Schema v4 st
 | rrf | Reciprocal rank fusion over the two component rankings with tie handling |
 | rerank | Experimental heuristic combining hybrid relevance with recency for time-sensitive queries, importance, evidence review status and category intent |
 
-The optional category classifier uses normalized category prototypes fitted from 24 additional labeled memories. The retrieval benchmark measures ranking only. Category accuracy and the generality of the metadata reranker remain unmeasured. The SDK accepts `method="hybrid"` on `search`. Existing calls to `search` retain keyword scoring. CLI and HTTP search default to hybrid. Scores express ranking relevance. Database search scans the filtered set, including with precomputed vectors.
+The optional category classifier uses normalized category prototypes fitted from 24 additional labeled memories. The retrieval benchmark measures ranking only. Category accuracy and the generality of the metadata reranker remain unmeasured. The SDK accepts `method="hybrid"` on `search`. Existing calls to `search` retain keyword scoring. CLI and HTTP search default to hybrid. Scores express ranking relevance. The original keyword scorer scans filtered rows. The other modes use an indexed join from sparse query features to current lexical and semantic postings. Hybrid and vector ranking apply the result limit in SQLite. Equal scores favor evidence containing more learned terms, then deterministic content and ID order. Model changes rebuild the projection and index in one transaction. SQLite JSON support is required for indexed queries.
 
 ## Facts, claims and context
 
@@ -62,3 +62,14 @@ Use the same secret as the DRISHTI memory bridge token. Pass it only in the Auth
 | POST /v1/context | Bounded source-linked text for an application |
 
 HTTP 401 indicates missing authentication, 404 an unavailable scoped record, 409 a revision or retry-key conflict, and 400/422 invalid input. Configure TLS at a reverse proxy before external exposure. The supplied setup is local and does not include a public deployment.
+
+
+## Validity in v0.3
+
+An explicit `as_of` applies to structured claims in SDK search, context and both corresponding POST requests. If omitted, the current time is used. The test is start-inclusive and end-exclusive. Records without structured validity retain their prior search behavior. Retention expiry always uses wall-clock time. `get`, `list` and `history` remain record-management operations. By default dated structured assertions are semantic memories. Explicit category choices still take precedence.
+
+The CLI accepts `--valid-from` and `--valid-until` on `add` with the assertion format shown above. Use `--as-of` on `search`. The precision of historical answers depends on the supplied dates.
+
+## Upgrade
+
+Close older running processes before opening a database with this version. The v5 migration backfills sparse postings in the existing SQLite transaction. The index is replaced with each revision and removed on deletion or purge. A failed write rolls back its evidence and postings together. Older SDK versions reject schema v5, so retain a backup if rollback is required.

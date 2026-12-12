@@ -17,7 +17,8 @@ from uuid import uuid4
 from .ingestion import classify, parse_claim
 from .claims import normalize_claim
 from .schema import migrate
-from .retrieval import MODES, dot, embed, fused, model, model_digest, normalized, words
+from .retrieval import MODES, embed, fused, model, model_digest, words
+from .index import SCORES, query_features, replace_postings
 
 
 CATEGORIES = ("working", "episodic", "semantic", "procedural")
@@ -49,14 +50,17 @@ class Memory:
     importance: float = 0.5
 
 
-CURRENT = """
-    SELECT m.memory_id, m.namespace, m.agent, m.category, m.created_at,
+RECORD_COLUMNS = """
+           m.memory_id, m.namespace, m.agent, m.category, m.created_at,
            r.content, r.source, r.observed_at, r.expires_at, r.recorded_at, r.version,
            COALESCE(a.importance,0.5) AS importance, COALESCE(a.evidence_status,'unverified') AS evidence_status
+"""
+RECORD_JOINS = """
     FROM memories AS m
     JOIN revisions AS r ON r.memory_id = m.memory_id
     LEFT JOIN annotations a ON a.memory_id=r.memory_id AND a.version=r.version
 """
+CURRENT = f"SELECT {RECORD_COLUMNS} {RECORD_JOINS}"
 ACTIVE = "m.current_version = r.version AND (r.expires_at IS NULL OR r.expires_at > ?)"
 ORDER = "ORDER BY r.recorded_at DESC, m.memory_id"
 
@@ -137,10 +141,19 @@ class MemoryStore:
             digest = model_digest()
             active = connection.execute("SELECT digest FROM model_state WHERE id=1").fetchone()
             if active is None or active[0] != digest:
-                for row in connection.execute("SELECT memory_id,version,content FROM revisions"):
-                    connection.execute("INSERT OR REPLACE INTO embeddings VALUES (?,?,?)",
-                                       (row[0],row[1],json.dumps(embed(row[2]))))
-            if active is None or active[0] != digest:
+                rows = connection.execute(
+                    """SELECT r.memory_id, r.version, r.content, m.namespace, m.current_version
+                       FROM revisions r JOIN memories m USING(memory_id)"""
+                )
+                for row in rows:
+                    vector = embed(row["content"])
+                    connection.execute(
+                        "INSERT OR REPLACE INTO embeddings VALUES (?,?,?)",
+                        (row["memory_id"], row["version"], json.dumps(vector)),
+                    )
+                    if row["version"] == row["current_version"]:
+                        replace_postings(connection, row["namespace"], row["memory_id"],
+                                         row["version"], row["content"], vector)
                 connection.execute("INSERT OR REPLACE INTO model_state VALUES (1,?)",(digest,))
 
     @contextmanager
@@ -171,14 +184,15 @@ class MemoryStore:
         return Memory(**dict(row))
 
     @staticmethod
-    def _revision(connection, memory_id, version, payload, recorded_at, fingerprint):
+    def _revision(connection, namespace, memory_id, version, payload, recorded_at, fingerprint):
         connection.execute(
             "INSERT INTO revisions VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
             (memory_id, version, *payload, recorded_at, fingerprint),
         )
 
-        connection.execute("INSERT INTO embeddings VALUES (?, ?, ?)",
-                           (memory_id, version, json.dumps(embed(payload[0]))))
+        vector = embed(payload[0])
+        connection.execute("INSERT INTO embeddings VALUES (?, ?, ?)", (memory_id, version, json.dumps(vector)))
+        replace_postings(connection, namespace, memory_id, version, payload[0], vector)
 
     def create(
         self, namespace, content, *, agent="local", category="semantic", source=None,
@@ -187,7 +201,7 @@ class MemoryStore:
         namespace = _identifier(namespace, "Namespace")
         agent = _identifier(agent, "Agent")
         if category == "auto":
-            category = classify(_nonempty(content,"Content",20000))
+            category = "semantic" if claim is not None else classify(_nonempty(content, "Content", 20000))
         category = _category(category)
         payload = _prepare(content, source, observed_at, expires_at)
         if category == "working" and payload[3] is None:
@@ -231,7 +245,7 @@ class MemoryStore:
                 connection.execute(
                     "INSERT INTO memories VALUES (?, ?, ?, ?, ?, 1)", (memory_id, namespace, agent, category, now)
                 )
-                self._revision(connection, memory_id, 1, payload, now, fingerprint)
+                self._revision(connection, namespace, memory_id, 1, payload, now, fingerprint)
                 if importance!=0.5 or evidence_status!="unverified":
                     connection.execute("INSERT INTO annotations VALUES (?,1,?,?)",(memory_id,importance,evidence_status))
                 if claim:
@@ -295,7 +309,7 @@ class MemoryStore:
                 return current
             version = current.version + 1
             attributes = (*payload,current.importance,"unverified") if current.importance!=0.5 else payload
-            self._revision(connection,memory_id,version,payload,now,_fingerprint(current.category,current.agent,attributes))
+            self._revision(connection,namespace,memory_id,version,payload,now,_fingerprint(current.category,current.agent,attributes))
             if current.importance!=0.5:
                 connection.execute("INSERT INTO annotations VALUES (?,?,?,?)",(memory_id,version,current.importance,"unverified"))
             connection.execute(
@@ -375,11 +389,13 @@ class MemoryStore:
         status = "unresolved" if len(values)>1 else "reported" if values else "missing"
         return {"as_of":instant,"status":status,"claims":claims}
 
-    def context(self, namespace, query, *, agent=None, limit=5, max_chars=4000, method="hybrid", category=None):
+    def context(self, namespace, query, *, agent=None, limit=5, max_chars=4000,
+                method="hybrid", category=None, as_of=None):
         if type(max_chars) is not int or not 1<=max_chars<=20000:
             raise ValueError("Use a context budget of 1 through 20000 characters.")
         items = []
-        for score, record in self.search(namespace,query,method=method,agent=agent,limit=limit,category=category):
+        for score, record in self.search(namespace, query, method=method, agent=agent, limit=limit,
+                                         category=category, as_of=as_of):
             content = record.content[:max_chars]
             items.append({"memory_id":record.memory_id,"version":record.version,"source":record.source,
                           "evidence_status":record.evidence_status,"score":score,"text":content})
@@ -405,47 +421,64 @@ class MemoryStore:
             rows = connection.execute(f"{sql} {ORDER} LIMIT ?", (*parameters, limit))
             return [Memory(**dict(row)) for row in rows]
 
-    def search(self, namespace, query, *, category=None, limit=5, method="keyword", agent=None):
-        """Return (cosine score, Memory) pairs ranked over word counts."""
+    def search(self, namespace, query, *, category=None, limit=5, method="keyword", agent=None, as_of=None):
+        """Rank active memories. as_of selects claim validity, never the retention clock."""
         limit = _max_results(limit)
         if method not in MODES:
             raise ValueError(f"Retrieval method must be one of {MODES}.")
-        if agent is not None:
-            _identifier(agent, "Agent")
+        _identifier(namespace, "Namespace")
         query = _nonempty(query, "Query", 1000)
         terms = _tokens(query)
         if not terms:
             raise ValueError("Query must include a searchable word or number.")
-        query_norm = sqrt(sum(weight * weight for weight in terms.values()))
+        now = _now()
+        instant = _time(as_of) if as_of is not None else now
+        filters = f"""LEFT JOIN claims c ON c.memory_id=m.memory_id AND c.version=r.version
+                     WHERE m.namespace=? AND {ACTIVE}
+                     AND (c.memory_id IS NULL OR
+                         (c.valid_from <= ? AND (c.valid_until IS NULL OR c.valid_until > ?)))"""
+        params = [namespace, now, instant, instant]
+        if agent is not None:
+            filters += " AND m.agent=?"
+            params.append(_identifier(agent, "Agent"))
+        if category is not None:
+            filters += " AND m.category=?"
+            params.append(_category(category))
+
         with self._session() as connection:
-            sql, parameters = self._active_rows(connection, namespace, category)
-            if agent is not None:
-                sql += " AND m.agent = ?"
-                parameters.append(agent)
-            if method != "keyword":
-                sql = ("SELECT current.*, e.vector FROM (" + sql + ") AS current "
-                       "JOIN embeddings e USING(memory_id,version)")
-                lexical, semantic = normalized(words(query)), embed(query)
-                records, candidates = {}, []
-                for row in connection.execute(sql, parameters):
-                    values = dict(row)
-                    vector = json.loads(values.pop("vector"))
-                    record = Memory(**values)
-                    records[record.memory_id] = record
-                    candidates.append((record.memory_id, dot(lexical, normalized(words(record.content))),
-                                       dot(semantic, vector)))
-                scores = fused(candidates, "hybrid" if method=="rerank" else method, model()["lexical_weight"])
-                if method=="rerank":
-                    scores = self._rerank(scores, records, query)
-                selected = heapq.nsmallest(limit, (k for k in scores if scores[k] > 0),
-                                           key=lambda k: (-scores[k], records[k].content, k))
-                return [(scores[k], records[k]) for k in selected]
-            rows = connection.execute(sql, parameters)
-            return heapq.nlargest(
-                limit,
-                self._matching(rows, terms, query_norm),
-                key=lambda pair: (pair[0], pair[1].recorded_at, pair[1].memory_id),
-            )
+            if method == "keyword":
+                rows = connection.execute(CURRENT + filters, params)
+                query_norm = sqrt(sum(weight * weight for weight in terms.values()))
+                return heapq.nlargest(
+                    limit, self._matching(rows, terms, query_norm),
+                    key=lambda pair: (pair[0], pair[1].recorded_at, pair[1].memory_id),
+                )
+            features = query_features(query, method)
+            sql = SCORES + f"SELECT s.lexical, s.semantic, {RECORD_COLUMNS} {RECORD_JOINS}"
+            sql += " JOIN scores s ON s.memory_id=m.memory_id AND s.version=r.version " + filters
+            weights = model()["lexical_weight"]
+            bind = [features, namespace, *params]
+            if method in {"hybrid", "vector"}:
+                weight = weights if method == "hybrid" else 0.0
+                # Evidence from several distinct learned terms breaks ties on broad concepts.
+                sql += """ ORDER BY (? * s.lexical + ? * s.semantic) DESC,
+                           s.support DESC, r.content, m.memory_id LIMIT ?"""
+                bind.extend([weight, 1 - weight, limit])
+
+            records, candidates = {}, []
+            for row in connection.execute(sql, bind):
+                values = dict(row)
+                lexical, semantic = values.pop("lexical"), values.pop("semantic")
+                record = Memory(**values)
+                records[record.memory_id] = record
+                candidates.append((record.memory_id, lexical, semantic))
+            scores = fused(candidates, "hybrid" if method == "rerank" else method, weights)
+            if method in {"hybrid", "vector"}:
+                return [(scores[key], record) for key, record in records.items() if scores[key] > 0]
+            if method == "rerank":
+                scores = self._rerank(scores, records, query)
+            selected = heapq.nsmallest(limit, scores, key=lambda k: (-scores[k], records[k].content, k))
+            return [(scores[key], records[key]) for key in selected]
 
     @staticmethod
     def _rerank(scores, records, query):

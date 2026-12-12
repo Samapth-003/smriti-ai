@@ -1,4 +1,4 @@
-"""Measure full-scan retrieval over growing namespaces on generated administrative notes."""
+"""Measure indexed retrieval over growing namespaces on generated administrative notes."""
 import json
 from pathlib import Path
 from statistics import median

@@ -1,4 +1,4 @@
-# SMRITI AI
+# SMRITI AI 0.3.0
 
 SMRITI stores agent memories in SQLite and retrieves them with a locally trained concept model. It preserves dated evidence, labels unresolved contradictions and supports scoped deletion. The base install runs on Python 3.12+.
 
@@ -10,6 +10,15 @@ SMRITI stores agent memories in SQLite and retrieves them with a locally trained
 The included wheel installs without a compiler, model download, database server or paid API. Installing `.[api]` adds the optional HTTP service.
 
 [Models, dated claims and API](docs/models.md) · [Measured results](BENCHMARKS.md) · [Known issues](KNOWN_ISSUES.md)
+
+## Changes in 0.3.0
+
+Search and context now apply effective dates for structured claims in all five ranking modes. A persistent sparse index speeds up repeated hybrid retrieval. Opening an existing database runs schema migration 5 automatically, including index backfill. Make a backup if you plan to reopen a database with 0.2.0. SQLite with JSON support is required for indexed search.
+
+```powershell
+.\run.cmd --namespace research add "Cedar :: CEO = Mira" --valid-from "2025-06-01T00:00:00Z"
+.\run.cmd --namespace research search "Cedar CEO" --as-of "2025-07-01T00:00:00Z"
+```
 
 ## Run in VS Code
 
@@ -92,7 +101,7 @@ From the extracted project folder in PowerShell:
 
 ```powershell
 py -3 -m venv .venv
-$wheel = (Get-ChildItem dist/*.whl).FullName
+$wheel = (Get-ChildItem dist/*-0.3.0-*.whl).FullName
 .\.venv\Scripts\python.exe -m pip install --no-index $wheel
 .\.venv\Scripts\python.exe scripts/check.py
 .\.venv\Scripts\python.exe benchmarks/model_eval.py
@@ -100,6 +109,6 @@ $wheel = (Get-ChildItem dist/*.whl).FullName
 
 Run `python scripts/train.py` from this project to refit the included parameters. Reinstall the project or use its source tree after retraining. Use `python scripts/line_profile.py` to reproduce the stdlib line-execution measurement. Model tests check deterministic retraining. The automated results are from Linux x86-64. Windows and ARM64 have separate validation gates.
 
-The downloadable source snapshot is a development build based on `Samapth-003/smriti-ai` at `b328b954cac903fc78b83165317af253d9aebfc6`. Changes and remaining release gates are tracked in [PROGRESS.md](PROGRESS.md).
+The downloadable source snapshot is a development build based on `Samapth-003/smriti-ai` at `889c7b27a366d0d18e8e6c552dcb22f1c792717e`. Changes and remaining release gates are tracked in [PROGRESS.md](PROGRESS.md).
 
-The source ZIP also includes `repository.bundle`, with local commits for this development snapshot. To open that history, use `git clone -b model-development repository.bundle my-checkout`. The prebuilt wheel is in the ZIP under `dist/`.
+The source ZIP also includes `repository.bundle`, with local commits for this development snapshot. To open that history, use `git clone -b development-0.3 repository.bundle my-checkout`. The prebuilt wheel is in the ZIP under `dist/`.

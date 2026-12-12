@@ -1,8 +1,6 @@
-# Known issues and release gates
+# Known issues and limitations
 
-- Concept training covers 16 hand-labeled topics. The 32 retrieval queries target those domains. Out-of-domain language, independently labeled corpora, published long-memory benchmarks and category classification accuracy remain unmeasured.
-- Retrieval scans a filtered namespace. Very large collections, persistent ANN indexes, PostgreSQL/pgvector and multi-host deployments remain open.
-- Temporal and contradiction benchmarks use explicit single-valued subject/relation/value triples. Overlapping values remain unresolved. Free-form contradiction reasoning, generalized entity extraction, inferred identity resolution and semantic consolidation require further work.
-- Memory histories preserve revision time. The fact query uses current evidence records and their effective intervals. Full historical belief snapshots and automatic supersession are pending.
-- Last-access persistence and separate user-configured retention schedules remain open. Run purge to physically remove expired rows. Backups must be handled separately.
-- Authentication was exercised locally. Production TLS termination, encryption at rest, Windows ARM64, Docker execution and remote CI remain unverified.
+- The challenge has 16 queries against 32 records. Five relevant records ranked second or third. First-place performance on this split is 11/16 in both builds. The training corpus has 16 concepts. A larger independently labeled benchmark is pending.
+- Sparse indexing uses extra disk space and requires SQLite JSON functions. The v5 migration can take additional time on large stores. Older SDKs reject a database once it has been upgraded. Save a backup if rollback is required.
+- Effective dates apply to explicit claims. Unstructured notes have no inferred validity interval. Full transaction-time belief snapshots, general contradiction reasoning and multi-host database operation remain open.
+- The active database controls retention. External backups follow their own policies. Public TLS termination, Windows ARM64, Docker and hosted CI for this build remain unverified.

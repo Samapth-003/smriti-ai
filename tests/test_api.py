@@ -32,3 +32,27 @@ class ServiceTests(unittest.TestCase):
                 self.assertEqual(len(c.get(key+"/history",headers=headers[0]).json()),2)
                 self.assertEqual(c.delete(key,headers=headers[0]).status_code,204)
                 self.assertEqual(c.get(key,headers=headers[0]).status_code,404)
+
+    def test_scoped_historical_claims_through_context_and_search(self):
+        from fastapi.testclient import TestClient
+        from smriti.api import create_app
+        from smriti import MemoryStore
+        token = secrets.token_hex(24)
+        headers = {"Authorization": "Bearer " + token}
+        with TemporaryDirectory() as tmp:
+            store = MemoryStore(Path(tmp) / "facts.db")
+            with TestClient(create_app(store, {token:["demo","reader"]})) as client:
+                payload = {"content":"The CEO was Isha.","claim":{
+                    "subject":"Acme","relation":"CEO","value":"Isha",
+                    "valid_from":"2021-01-01T00:00:00Z","valid_until":"2022-01-01T00:00:00Z"}}
+                created = client.post("/v1/memories", json=payload, headers=headers).json()
+                for endpoint in ("search","context"):
+                    for date, expected in (("2021-07-01T00:00:00Z",1), ("2022-01-01T00:00:00Z",0)):
+                        response = client.post("/v1/"+endpoint, json={"query":"CEO","as_of":date}, headers=headers)
+                        self.assertEqual(response.status_code,200)
+                        results = response.json()
+                        if endpoint == "context":
+                            results = results["items"]
+                        self.assertEqual(len(results), expected)
+                        if expected:
+                            self.assertIn(created["memory_id"],response.text)

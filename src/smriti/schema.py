@@ -70,6 +70,21 @@ MIGRATIONS = {
             FOREIGN KEY(memory_id,version) REFERENCES revisions(memory_id,version) ON DELETE CASCADE
         )""",
     ),
+    5: (
+        """CREATE TABLE postings (
+            namespace TEXT NOT NULL,
+            feature TEXT NOT NULL,
+            memory_id TEXT NOT NULL,
+            version INTEGER NOT NULL,
+            weight REAL NOT NULL,
+            support INTEGER NOT NULL,
+            PRIMARY KEY (namespace, feature, memory_id),
+            FOREIGN KEY (memory_id, version) REFERENCES revisions(memory_id, version) ON DELETE CASCADE,
+            FOREIGN KEY (namespace, memory_id) REFERENCES memories(namespace, memory_id) ON DELETE CASCADE
+        ) WITHOUT ROWID""",
+        "CREATE INDEX ix_postings_memory ON postings(memory_id, version)",
+        "DELETE FROM model_state",
+    ),
 }
 
 

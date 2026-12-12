@@ -1,40 +1,44 @@
 {
   "method": "CPython line table, unittest plus non-isolated subprocesses",
-  "executed": 616,
-  "executable": 671,
-  "fraction": 0.9180327868852459,
+  "executed": 665,
+  "executable": 723,
+  "fraction": 0.9197786998616874,
   "modules": {
     "smriti/__init__.py": {
       "hit": 3,
       "executable": 3
     },
     "smriti/__main__.py": {
-      "hit": 57,
-      "executable": 84
+      "hit": 60,
+      "executable": 89
     },
     "smriti/api.py": {
-      "hit": 97,
-      "executable": 103
+      "hit": 98,
+      "executable": 104
     },
     "smriti/claims.py": {
       "hit": 10,
       "executable": 11
+    },
+    "smriti/index.py": {
+      "hit": 19,
+      "executable": 19
     },
     "smriti/ingestion.py": {
       "hit": 22,
       "executable": 22
     },
     "smriti/retrieval.py": {
-      "hit": 53,
-      "executable": 54
+      "hit": 55,
+      "executable": 56
     },
     "smriti/schema.py": {
-      "hit": 13,
-      "executable": 14
+      "hit": 14,
+      "executable": 15
     },
     "smriti/store.py": {
-      "hit": 361,
-      "executable": 380
+      "hit": 384,
+      "executable": 404
     }
   }
 }

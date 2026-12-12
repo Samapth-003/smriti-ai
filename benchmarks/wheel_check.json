@@ -1,7 +1,32 @@
 {
-  "package": "smriti_ai-0.2.0-py3-none-any.whl",
+  "package": "smriti_ai-0.3.0-py3-none-any.whl",
   "offline_install": "passed",
-  "persisted_between_processes": true,
-  "top_memory": "Cedar appointed a new chief executive.",
-  "training_check": true
+  "upgraded_from": "0.2.0",
+  "migrated_database": true,
+  "legacy_retry_key": true,
+  "dated_claim_cli": true,
+  "test": {
+    "v0.2.0": {
+      "hits_at_1": 30,
+      "hits_at_5": 32,
+      "queries": 32
+    },
+    "v0.3.0": {
+      "hits_at_1": 32,
+      "hits_at_5": 32,
+      "queries": 32
+    }
+  },
+  "challenge": {
+    "v0.2.0": {
+      "hits_at_1": 11,
+      "hits_at_5": 16,
+      "queries": 16
+    },
+    "v0.3.0": {
+      "hits_at_1": 11,
+      "hits_at_5": 16,
+      "queries": 16
+    }
+  }
 }

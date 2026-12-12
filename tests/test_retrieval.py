@@ -33,7 +33,7 @@ class RetrievalTests(unittest.TestCase):
     def test_migrates_populated_v1_with_embedding_backfill(self):
         row = self.store.create("one", "The managing director took office.")
         with closing(sqlite3.connect(self.path)) as db, db:
-            for table in ("embeddings","model_state","claims","audit","annotations"):
+            for table in ("postings","embeddings","model_state","claims","audit","annotations"):
                 db.execute(f"DROP TABLE {table}")
             db.execute("PRAGMA user_version=1")
         reopened = MemoryStore(self.path)

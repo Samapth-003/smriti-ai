@@ -1,0 +1,190 @@
+{
+  "records": 32,
+  "db_bytes": 131072,
+  "results": {
+    "keyword": {
+      "queries": 16,
+      "hits_at_1": 6,
+      "hits_at_5": 11,
+      "recall_at_5": 0.6875,
+      "precision_at_5": 0.1375,
+      "mrr_at_5": 0.5208333333333334,
+      "ndcg_at_5": 0.5639824383928644,
+      "median_ms": 0.459,
+      "non_top1": [
+        {
+          "query": "Summit revenue",
+          "rank": 2
+        },
+        {
+          "query": "policy rate update",
+          "rank": 3
+        },
+        {
+          "query": "Halcyon dividend",
+          "rank": 2
+        },
+        {
+          "query": "college assessment",
+          "rank": 2
+        },
+        {
+          "query": "recovery procedure for records",
+          "rank": 0
+        },
+        {
+          "query": "clinic hours",
+          "rank": 0
+        },
+        {
+          "query": "electricity failure",
+          "rank": 0
+        },
+        {
+          "query": "restore login",
+          "rank": 0
+        },
+        {
+          "query": "Eurydice cargo arrival",
+          "rank": 2
+        },
+        {
+          "query": "dollar rupee market",
+          "rank": 0
+        }
+      ]
+    },
+    "vector": {
+      "queries": 16,
+      "hits_at_1": 12,
+      "hits_at_5": 16,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "mrr_at_5": 0.8541666666666666,
+      "ndcg_at_5": 0.8913662191964322,
+      "median_ms": 0.623,
+      "non_top1": [
+        {
+          "query": "policy rate update",
+          "rank": 3
+        },
+        {
+          "query": "college assessment",
+          "rank": 2
+        },
+        {
+          "query": "Crest school timetable",
+          "rank": 2
+        },
+        {
+          "query": "clinic hours",
+          "rank": 3
+        }
+      ]
+    },
+    "hybrid": {
+      "queries": 16,
+      "hits_at_1": 11,
+      "hits_at_5": 16,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "mrr_at_5": 0.8125,
+      "ndcg_at_5": 0.8601162191964322,
+      "median_ms": 0.548,
+      "non_top1": [
+        {
+          "query": "policy rate update",
+          "rank": 3
+        },
+        {
+          "query": "college assessment",
+          "rank": 2
+        },
+        {
+          "query": "clinic hours",
+          "rank": 3
+        },
+        {
+          "query": "restore login",
+          "rank": 3
+        },
+        {
+          "query": "dollar rupee market",
+          "rank": 2
+        }
+      ]
+    },
+    "rrf": {
+      "queries": 16,
+      "hits_at_1": 9,
+      "hits_at_5": 16,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "mrr_at_5": 0.75,
+      "ndcg_at_5": 0.8139824383928644,
+      "median_ms": 0.433,
+      "non_top1": [
+        {
+          "query": "policy rate update",
+          "rank": 3
+        },
+        {
+          "query": "college assessment",
+          "rank": 2
+        },
+        {
+          "query": "recovery procedure for records",
+          "rank": 2
+        },
+        {
+          "query": "clinic hours",
+          "rank": 3
+        },
+        {
+          "query": "electricity failure",
+          "rank": 2
+        },
+        {
+          "query": "restore login",
+          "rank": 3
+        },
+        {
+          "query": "dollar rupee market",
+          "rank": 2
+        }
+      ]
+    },
+    "rerank": {
+      "queries": 16,
+      "hits_at_1": 11,
+      "hits_at_5": 16,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "mrr_at_5": 0.8125,
+      "ndcg_at_5": 0.8601162191964322,
+      "median_ms": 0.468,
+      "non_top1": [
+        {
+          "query": "policy rate update",
+          "rank": 3
+        },
+        {
+          "query": "college assessment",
+          "rank": 2
+        },
+        {
+          "query": "clinic hours",
+          "rank": 3
+        },
+        {
+          "query": "restore login",
+          "rank": 3
+        },
+        {
+          "query": "dollar rupee market",
+          "rank": 2
+        }
+      ]
+    }
+  }
+}

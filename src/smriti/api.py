@@ -35,6 +35,7 @@ class Search(Input):
     limit: int = Field(default=5,ge=1,le=100)
     method: Literal["keyword","vector","hybrid","rrf","rerank"] = "hybrid"
     category: str | None = None
+    as_of: str | None = None
 
 class ClaimQuery(Input):
     subject: str
@@ -54,7 +55,7 @@ def create_app(store=None, bindings=None):
         principals[hashlib.sha256(token.encode()).digest()] = tuple(_identifier(v,"Scope") for v in scope)
     if store is None:
         store=MemoryStore(os.environ.get("SMRITI_DB",".data/memory.sqlite3"))
-    app=FastAPI(title="SMRITI",version="0.2.0")
+    app=FastAPI(title="SMRITI",version="0.3.0")
 
     def principal(authorization: str = Header(default="")):
         scheme,_,token=authorization.partition(" ")
@@ -121,6 +122,6 @@ def create_app(store=None, bindings=None):
 
     @app.post("/v1/context")
     def context(body:Search,scope=Depends(principal)):
-        return store.context(scope[0],body.query,agent=scope[1],limit=body.limit,method=body.method,category=body.category)
+        return store.context(scope[0], agent=scope[1], **body.model_dump())
 
     return app

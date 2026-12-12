@@ -1,0 +1,230 @@
+{
+  "documents": [
+    {
+      "id": "record-00",
+      "content": "Iris named a chief executive in July."
+    },
+    {
+      "id": "distractor-00",
+      "content": "Jade appointed a chief executive in June."
+    },
+    {
+      "id": "record-01",
+      "content": "Summit disclosed quarterly sales of 75 units."
+    },
+    {
+      "id": "distractor-01",
+      "content": "The Summit conference begins this week."
+    },
+    {
+      "id": "record-02",
+      "content": "A monetary policy change lifted borrowing costs."
+    },
+    {
+      "id": "distractor-02",
+      "content": "The hall has a new attendance policy."
+    },
+    {
+      "id": "record-03",
+      "content": "A windstorm warning was issued for the port."
+    },
+    {
+      "id": "distractor-03",
+      "content": "The port has a passenger timetable."
+    },
+    {
+      "id": "record-04",
+      "content": "Canal release schedule for dry months."
+    },
+    {
+      "id": "distractor-04",
+      "content": "An app release was postponed."
+    },
+    {
+      "id": "record-05",
+      "content": "Halcyon will distribute cash to shareholders."
+    },
+    {
+      "id": "distractor-05",
+      "content": "Halcyon launched an electric van."
+    },
+    {
+      "id": "record-06",
+      "content": "The airline operates a Pine flight to Jaipur at noon."
+    },
+    {
+      "id": "distractor-06",
+      "content": "A flight to Jaipur was delayed last week."
+    },
+    {
+      "id": "record-07",
+      "content": "Written exams at the college take place on Monday."
+    },
+    {
+      "id": "distractor-07",
+      "content": "The college team plays cricket on Monday."
+    },
+    {
+      "id": "record-08",
+      "content": "Crest school exam timetable is online."
+    },
+    {
+      "id": "distractor-08",
+      "content": "The Falcon station posted a train timetable."
+    },
+    {
+      "id": "record-09",
+      "content": "Restore the archived database from a snapshot."
+    },
+    {
+      "id": "distractor-09",
+      "content": "Hospital staff updated patient records."
+    },
+    {
+      "id": "record-10",
+      "content": "The Elm medical centre changed consultation times."
+    },
+    {
+      "id": "distractor-10",
+      "content": "The Elm branch revised ATM hours."
+    },
+    {
+      "id": "record-11",
+      "content": "A power outage forced a shutdown."
+    },
+    {
+      "id": "distractor-11",
+      "content": "A new financial policy addresses bank failure."
+    },
+    {
+      "id": "record-12",
+      "content": "Reset your account password in the portal."
+    },
+    {
+      "id": "distractor-12",
+      "content": "Restore the lost database snapshot."
+    },
+    {
+      "id": "record-13",
+      "content": "Rani reservoir gauge reads 8 metres."
+    },
+    {
+      "id": "distractor-13",
+      "content": "Rani hosts a medical desk in the town centre."
+    },
+    {
+      "id": "record-14",
+      "content": "Eurydice vessel is expected at the harbour."
+    },
+    {
+      "id": "distractor-14",
+      "content": "The cargo terminal has a staff shortage."
+    },
+    {
+      "id": "record-15",
+      "content": "The currency pair weakened on the exchange."
+    },
+    {
+      "id": "distractor-15",
+      "content": "The stock market fell on Thursday."
+    }
+  ],
+  "queries": [
+    {
+      "text": "executive at Iris",
+      "relevant": [
+        "record-00"
+      ]
+    },
+    {
+      "text": "Summit revenue",
+      "relevant": [
+        "record-01"
+      ]
+    },
+    {
+      "text": "policy rate update",
+      "relevant": [
+        "record-02"
+      ]
+    },
+    {
+      "text": "windstorm warning",
+      "relevant": [
+        "record-03"
+      ]
+    },
+    {
+      "text": "Canal release schedule",
+      "relevant": [
+        "record-04"
+      ]
+    },
+    {
+      "text": "Halcyon dividend",
+      "relevant": [
+        "record-05"
+      ]
+    },
+    {
+      "text": "Pine flight to Jaipur",
+      "relevant": [
+        "record-06"
+      ]
+    },
+    {
+      "text": "college assessment",
+      "relevant": [
+        "record-07"
+      ]
+    },
+    {
+      "text": "Crest school timetable",
+      "relevant": [
+        "record-08"
+      ]
+    },
+    {
+      "text": "recovery procedure for records",
+      "relevant": [
+        "record-09"
+      ]
+    },
+    {
+      "text": "clinic hours",
+      "relevant": [
+        "record-10"
+      ]
+    },
+    {
+      "text": "electricity failure",
+      "relevant": [
+        "record-11"
+      ]
+    },
+    {
+      "text": "restore login",
+      "relevant": [
+        "record-12"
+      ]
+    },
+    {
+      "text": "water depth at Rani",
+      "relevant": [
+        "record-13"
+      ]
+    },
+    {
+      "text": "Eurydice cargo arrival",
+      "relevant": [
+        "record-14"
+      ]
+    },
+    {
+      "text": "dollar rupee market",
+      "relevant": [
+        "record-15"
+      ]
+    }
+  ]
+}
