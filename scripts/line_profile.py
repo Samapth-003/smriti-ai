@@ -7,7 +7,6 @@ import subprocess
 import sys
 import tempfile
 import types
-import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
