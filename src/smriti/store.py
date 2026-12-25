@@ -91,7 +91,10 @@ def _time(value):
             raise ValueError("Provide an ISO 8601 datetime with a timezone offset.") from error
     if not isinstance(value, datetime) or value.utcoffset() is None:
         raise ValueError("Provide a datetime with a timezone offset.")
-    return value.astimezone(timezone.utc).isoformat(timespec="microseconds")
+    try:
+        return value.astimezone(timezone.utc).isoformat(timespec="microseconds")
+    except OverflowError as error:
+        raise ValueError("The datetime is outside the supported range.") from error
 
 
 def _prepare(content, source, observed_at, expires_at):

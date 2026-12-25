@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- A datetime that leaves the supported range after conversion to UTC is a validation error (HTTP 400) instead of a crash (HTTP 500).
+- Installation steps no longer point at a wheel that is absent from the GitHub repository. Launcher line endings are normalized.
+
 ## 0.3.0 development build
 
 - Indexed hybrid and vector retrieval, added validity filtering to all five search modes and exposed as-of search through the CLI, Python SDK and HTTP API.

@@ -137,6 +137,15 @@ class MemoryStoreTests(unittest.TestCase):
         )
         self.assertEqual(json.loads(get.stdout), memory)
 
+    def test_datetimes_outside_the_utc_range_are_rejected(self):
+        with TemporaryDirectory() as tmp:
+            store = MemoryStore(Path(tmp) / "range.sqlite3")
+            for value in ("0001-01-01T00:00:00+05:30", "9999-12-31T23:59:59-05:30"):
+                with self.assertRaisesRegex(ValueError, "supported range"):
+                    store.create("demo", "A note", observed_at=value)
+                with self.assertRaisesRegex(ValueError, "supported range"):
+                    store.search("demo", "note", as_of=value)
+
 
 if __name__ == "__main__":
     unittest.main()
