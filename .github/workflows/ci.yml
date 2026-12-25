@@ -24,3 +24,9 @@ jobs:
       - run: python benchmarks/model_eval.py --split challenge
       - run: python scripts/train.py
       - run: git diff --exit-code -- src/
+      - name: Start the project with its Windows launcher
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          call run.cmd
+          if errorlevel 1 exit /b 1
